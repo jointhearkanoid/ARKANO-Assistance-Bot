@@ -15,7 +15,7 @@
 # Estado global compartido entre módulos
 # ---------------------------------------------------------------------------
 $script:Context = @{
-    Version          = '1.0.0'
+    Version          = '1.0.1'
     Root             = $null
     AssetsDir        = $null
     DataDir          = $null      # Datos de solo lectura del bot (src\data)
