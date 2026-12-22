@@ -158,5 +158,16 @@ if ($unattended) {
     exit $failures
 }
 
+# --- Sistema de esta rama (src\data\target.json) ---------------------------------
+$target = (Get-ArkanoContext).Target
+$family = (Get-ArkanoContext).SystemInfo.Family
+if ($target -and $family -ne $target.system) {
+    Write-Arkano "Esta edición del bot es para $($target.name), pero este equipo tiene $((Get-ArkanoContext).SystemInfo.ProductName)." -Type Warning
+    if ('7', '8.1', '10', '11' -contains $family) {
+        Write-Host "    La edición para tu sistema está en: https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-$family"
+    }
+    if (-not (Read-ArkanoYesNo '¿Quieres continuar de todos modos?' -Default $false)) { exit 1 }
+}
+
 # --- Modo interactivo ------------------------------------------------------------
 Start-ArkanoInteractive -NoWelcome:$NoWelcome

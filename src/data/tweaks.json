@@ -50,7 +50,7 @@
       "name": "Desactivar el Xbox Game Bar",
       "files": [
         "Desactivar la barra de juegos (opcional).reg",
-        { "file": "ARKANO extra - Game Bar sin avisos (Windows 11).reg", "optional": true, "label": "Extra ARKANO: evitar el aviso 'ms-gamingoverlay' de Windows 11" }
+        { "file": "ARKANO extra - Game Bar sin avisos (Windows 11).reg", "minBuild": 22000, "optional": true, "label": "Extra ARKANO: evitar el aviso 'ms-gamingoverlay' de Windows 11" }
       ],
       "minBuild": 10240,
       "risk": "bajo",

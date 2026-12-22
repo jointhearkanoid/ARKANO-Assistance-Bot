@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## Sin publicar
+
+- **Una rama por sistema**: `arkano-windows-11`, `arkano-windows-10`, `arkano-windows-8.1` y `arkano-windows-7`. Los módulos son los mismos en todas; `src/data/target.json` indica el sistema de cada rama.
+- Los menús y catálogos ocultan lo que no existe en ese sistema, en vez de mostrarlo como no disponible.
+- Si el bot se abre en otra versión de Windows, avisa e indica la rama adecuada.
+
 ## v1.0.0 (diciembre de 2026): reescritura completa sobre la base beta
 
 ### Errores críticos corregidos del código beta

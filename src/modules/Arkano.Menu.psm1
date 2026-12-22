@@ -92,6 +92,7 @@ function Show-ArkanoWelcome {
     Write-Host ''
     Write-Arkano ('Tu sistema: ' + (Get-ArkanoSystemSummary)) -Type Muted
     $ctx = Get-ArkanoContext
+    if ($ctx.Target) { Write-Arkano ('Esta edición del bot es para ' + $ctx.Target.name + '.') -Type Muted }
     if (-not $ctx.SystemInfo.IsArkanoidOS) {
         Write-Arkano 'No detecté ArkanoidOS en este equipo. Puedo funcionar igual, pero algunas opciones están pensadas para ArkanoidOS.' -Type Muted
     }
@@ -207,14 +208,14 @@ function Show-ArkanoSoftwareMenu {
 function Show-ArkanoPersonalizationMenu {
     while ($true) {
         $items = @(
-            'Activar el modo oscuro o claro para todas las aplicaciones (sólo ArkanoidOS 10 y 11)',
-            'Activar / desactivar los efectos de transparencia',
+            @{ Label = 'Activar el modo oscuro o claro para todas las aplicaciones (sólo ArkanoidOS 10 y 11)'; MinBuild = 10240 },
+            @{ Label = 'Activar / desactivar los efectos de transparencia'; MinBuild = 10240 },
             'Cambiar el color de énfasis del sistema',
-            'Aplicar los temas para Windows oficiales de ArkanoidOS',
-            'Desactivar "Mostrar sugerencias ocasionalmente en Inicio"',
+            @{ Label = 'Aplicar los temas para Windows oficiales de ArkanoidOS'; MinBuild = 9200 },
+            @{ Label = 'Desactivar "Mostrar sugerencias ocasionalmente en Inicio"'; MinBuild = 10240 },
             'Cambiar la fuente del sistema',
             'Instalar skin de Rainmeter (sólo si tienes Rainmeter instalado)',
-            'Cambiar la alineación de la barra de tareas (sólo ArkanoidOS 11)'
+            @{ Label = 'Cambiar la alineación de la barra de tareas (sólo ArkanoidOS 11)'; MinBuild = 22000 }
         )
         $choice = Show-ArkanoMenu -Title 'CONFIGURAR EL ASPECTO / PERSONALIZACIÓN DEL SISTEMA' -Items $items -BackLabel 'Regresar al menú principal'
         $r = $null
@@ -597,8 +598,8 @@ function Show-ArkanoToolboxMenu {
         $items = @(
             'Ejecutar CHKDSK',
             'Ejecutar la herramienta SFC (System File Checker)',
-            'Escanear el sistema en busca de daños (DISM /ScanHealth)',
-            'Escanear el sistema en busca de daños y repararlos (DISM /RestoreHealth)',
+            @{ Label = 'Escanear el sistema en busca de daños (DISM /ScanHealth)'; MinBuild = 9200 },
+            @{ Label = 'Escanear el sistema en busca de daños y repararlos (DISM /RestoreHealth)'; MinBuild = 9200 },
             'Ejecutar DISKPART (discos, volúmenes y particiones desde la línea de comandos)',
             'Liberar espacio en disco (cleanmgr)',
             'Activar Office (con tu clave de producto)',
@@ -609,7 +610,7 @@ function Show-ArkanoToolboxMenu {
             'Matar o terminar procesos o árboles de procesos activos',
             'Ejecuta el WinSAT (hacer un benchmark del PC)',
             'Detectar, descargar y actualizar controladores (Método DriversCloud)',
-            'Detectar, descargar y actualizar controladores (Método Intel DSA)',
+            @{ Label = 'Detectar, descargar y actualizar controladores (Método Intel DSA)'; MinBuild = 10240 },
             'Realiza un ping de la red (ping google.com)',
             'Limpiar archivos temporales'
         )
@@ -621,9 +622,10 @@ function Show-ArkanoToolboxMenu {
                 $d = Read-ArkanoDriveLetter -Prompt '¿Qué unidad quieres revisar?'
                 if (-not $d) { break }
                 Write-Host '  1. Sólo revisar (no cambia nada)'
-                Write-Host '  2. Análisis en línea sin desmontar la unidad (/scan, ArkanoidOS 8+)'
+                $modes = @('1', '3')
+                if (Test-ArkanoTargetIncludes 9200) { $modes = @('1', '2', '3'); Write-Host '  2. Análisis en línea sin desmontar la unidad (/scan, ArkanoidOS 8+)' }
                 Write-Host '  3. Revisar y reparar errores (/f; en la unidad del sistema se programa al reiniciar)'
-                $m = Read-ArkanoChoice -Prompt 'Modo' -Valid @('1', '2', '3')
+                $m = Read-ArkanoChoice -Prompt 'Modo' -Valid $modes
                 $r = Invoke-ArkanoChkdsk -Drive $d -Mode (@{ '1' = 'ReadOnly'; '2' = 'Online'; '3' = 'Fix' }[$m])
             }
             '2' { Write-Arkano 'El análisis de SFC tarda entre 5 y 20 minutos. No cierres esta ventana.' -Type Bot; $r = Invoke-ArkanoSfc }

@@ -1,4 +1,4 @@
-# ARKANO Assistance Bot for ArkanoidOS, v1.0 (Versión en PowerShell)🤖
+# ARKANO Assistance Bot for ArkanoidOS, v1.0 (Versión en PowerShell para Windows 11)🤖
 
 ¡Bienvenidos! Este es el repositorio oficial del ARKANO Assistance Bot for ArkanoidOS (anteriormente Resurrection OS) (su versión escrita en PowerShell), un script automatizado programado en PowerShell diseñado para facilitar la configuración inicial, personalización, optimización y modificación de ArkanoidOS, y que nuestros usuarios le saquen el máximo partido y jugo al usarlo.
 
@@ -14,19 +14,26 @@ Cada instalador comprueba la versión de Windows y te indica cuál descargar si 
 
 ¿Prefieres una interfaz gráfica? Descarga la [versión GUI](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot-for-ArkanoidOS-GUI).
   
-## Versiones de Windows compatibles con el bot
+## Ramas por sistema 🌿
+Cada versión de Windows tiene su rama. Todas comparten el mismo código y sólo ofrecen lo que existe en ese sistema:
+
+| Sistema | Rama |
+|:--|:--|
+| Windows 11 (esta rama) | [`arkano-windows-11`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-11) |
+| Windows 10 | [`arkano-windows-10`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-10) |
+| Windows 8.1 | [`arkano-windows-8.1`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-8.1) |
+| Windows 7 | [`arkano-windows-7`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-7) |
+
+Esta rama incluye todas las funciones.
+
+El sistema de cada rama se define en `src/data/target.json`. Los arreglos comunes se hacen en `arkano-windows-11` y se fusionan en las demás.
+
+## Versiones de Windows compatibles con esta rama
 
 |               Versión                |  Nombre marketing   |         Build           |  Arquitectura  |                Ediciones              |
 |:-------------------------------------|--------------------:|:-----------------------:|:--------------:|:-------------------------------------:|
 | Windows 11 Insider Preview 23H2      | 2023 Update         | 22509+                  |                | Todas                                 |
 | Windows 11 22H2                      | 2022 Update         | 22621.1928+             |                | Todas                                 |
-| Windows 10 22H2                      | 2022 Update         | 19045.3155+             | x64            | Todas                                 |
-| Windows 10 21H2                      | 2021 Update         | 19044.1415+             | x64            | Todas                                 |
-| Windows 10 21H2 Enterprise LTSC 2021 | October 2021 Update | 19044.3155+             | x64            | Enterprise                            |
-| Windows 10 1809 Enterprise LTSC 2019 | October 2018 Update | 17763.4499+             | x64            | Enterprise                            |
-| Windows 10 1909                      | November 2019 Update| 18363.900+              | x64            | Todas                                 |
-| Windows 8.1                          | Windows Blue        | 9600+                   | Todas          | Sólo Pro                              |
-| Windows 7 (Service Pack 1)           | Windows 7           | 7600.16385.090713-1255  | Todas          | Sólo Ultimate/Professional/Enterprise |
 
 ## Cómo ejecutarlo ▶️
 
@@ -78,6 +85,7 @@ ARKANO.ps1                      Punto de entrada: parámetros, carga de módulos
 src/
   data/
     software.json               Catálogo de programas (winget, URLs oficiales, requisitos, detección)
+    target.json                 Sistema de esta rama (oculta lo que no existe en él)
     tweaks.json                 Catálogo de ajustes de optimización (archivos .reg, riesgos, acciones)
   modules/
     Arkano.Core.psm1            Estado, log, consola, detección del sistema, descargas, procesos
@@ -168,6 +176,7 @@ El menú principal del bot ofrece las siguientes opciones:
    - Desactivar Mostrar sugerencias ocasionalmente en Inicio
    - Cambiar fuente del sistema
    - Instalar skin de Rainmeter (sólo si está instalado)
+   - Cambiar la alineación de la barra de tareas
 
 3. Optimización del sistema:
    - Apagar el servicio de ubicación para tu cuenta y aplicaciones

@@ -26,6 +26,7 @@ $script:Context = @{
     DryRun           = $false
     HostMode         = 'Console'   # Console | Gui
     SystemInfo       = $null
+    Target           = $null      # Sistema para el que está hecha esta rama (src\data\target.json); $null = todos
     RestorePointAsked = $false
     UserAgent        = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARKANO-Assistance-Bot/1.0'
 }
@@ -70,6 +71,8 @@ function Initialize-Arkano {
 
     Enable-ArkanoModernTls
     $ctx.SystemInfo = Get-ArkanoSystemInfo
+    $ctx.Target = $null
+    if (Test-Path -LiteralPath (Join-Path $ctx.DataDir 'target.json')) { $ctx.Target = Get-ArkanoData -Name 'target' }
     Write-ArkanoLog ("==== Sesión iniciada. ARKANO {0} | {1} (build {2}.{3}) | PS {4} | Simulación: {5}" -f `
         $ctx.Version, $ctx.SystemInfo.ProductName, $ctx.SystemInfo.Build, $ctx.SystemInfo.UBR, `
         $ctx.SystemInfo.PSVersion, $ctx.DryRun)
@@ -221,6 +224,8 @@ function Wait-ArkanoKey {
 
 # Muestra un menú numerado. Items: cadenas o hashtables @{ Label=''; Note=''; Tag='' }.
 # Devuelve la opción elegida como cadena ('0' = regresar/salir) o una de las ExtraKeys.
+# Los elementos con MinBuild se ocultan si no existen en el sistema de esta rama. Siempre devuelve la
+# posición original del elemento en -Items, aunque en pantalla se numeren de corrido.
 function Show-ArkanoMenu {
     param(
         [Parameter(Mandatory = $true)][string]$Title,
@@ -233,9 +238,14 @@ function Show-ArkanoMenu {
     if (-not $NoClear) { Clear-Host }
     Show-ArkanoHeader -Title $Title
     $valid = New-Object System.Collections.Generic.List[string]
+    $original = @{}
+    $shown = 0
     for ($i = 0; $i -lt $Items.Count; $i++) {
         $item = $Items[$i]
-        $num  = ($i + 1).ToString().PadLeft(2)
+        if ($item -is [hashtable] -and $item.MinBuild -and -not (Test-ArkanoTargetIncludes $item.MinBuild)) { continue }
+        $shown++
+        $original[[string]$shown] = [string]($i + 1)
+        $num  = $shown.ToString().PadLeft(2)
         if ($item -is [hashtable]) {
             Write-Host ("{0}. " -f $num) -NoNewline -ForegroundColor Cyan
             Write-Host $item.Label -NoNewline
@@ -246,7 +256,7 @@ function Show-ArkanoMenu {
             Write-Host ("{0}. " -f $num) -NoNewline -ForegroundColor Cyan
             Write-Host $item
         }
-        $valid.Add([string]($i + 1))
+        $valid.Add([string]$shown)
     }
     foreach ($key in ($ExtraKeys.Keys | Sort-Object)) {
         Write-Host (" {0}. " -f $key) -NoNewline -ForegroundColor Cyan
@@ -257,7 +267,9 @@ function Show-ArkanoMenu {
     Write-Host $BackLabel
     $valid.Add('0')
     Show-ArkanoSeparator
-    return Read-ArkanoChoice -Prompt $Prompt -Valid $valid.ToArray()
+    $choice = Read-ArkanoChoice -Prompt $Prompt -Valid $valid.ToArray()
+    if ($original.ContainsKey([string]$choice)) { return $original[[string]$choice] }
+    return $choice
 }
 
 # ---------------------------------------------------------------------------
@@ -354,6 +366,16 @@ function Get-ArkanoSystemInfo {
         WingetPath       = $winget
         SystemDrive      = $env:SystemDrive
     }
+}
+
+# Indica si algo que requiere MinBuild existe en el sistema de esta rama (target.json). Lo que no
+# existe se oculta de menús y catálogos. Sin target.json (p. ej. en la versión GUI) no se oculta nada.
+function Test-ArkanoTargetIncludes {
+    param([int]$MinBuild = 0)
+    $target = $script:Context.Target
+    if (-not $target) { return $true }
+    $max = [int](Get-ArkanoProperty $target 'maxBuild')
+    return ($max -le 0 -or $MinBuild -le $max)
 }
 
 # Devuelve $null si se cumplen los requisitos, o un texto con el motivo si no.

@@ -10,14 +10,14 @@
 $script:TweakCatalog = $null
 
 function Get-ArkanoTweakCatalog {
-    if (-not $script:TweakCatalog) { $script:TweakCatalog = @((Get-ArkanoData -Name 'tweaks').items) }
+    if (-not $script:TweakCatalog) { $script:TweakCatalog = @((Get-ArkanoData -Name 'tweaks').items | Where-Object { Test-ArkanoTargetIncludes ([int](Get-ArkanoProperty $_ 'minBuild')) }) }
     return $script:TweakCatalog
 }
 
 function Get-ArkanoTweak {
     param([Parameter(Mandatory = $true)][string]$Id)
     $t = Get-ArkanoTweakCatalog | Where-Object { $_.id -ieq $Id } | Select-Object -First 1
-    if (-not $t) { throw "No existe el ajuste '$Id'." }
+    if (-not $t) { throw "No existe el ajuste '$Id' o no está disponible en esta versión de Windows." }
     return $t
 }
 
@@ -120,9 +120,10 @@ function Test-ArkanoStorePresent {
 }
 
 function Get-ArkanoTweakFileList {
-    # Normaliza 'files' (cadena u objeto { file, optional, label }).
+    # Normaliza 'files' (cadena u objeto { file, optional, label, minBuild }).
     param([Parameter(Mandatory = $true)]$Tweak)
     $list = foreach ($f in @($Tweak.files)) {
+        if ($f -isnot [string] -and -not (Test-ArkanoTargetIncludes ([int](Get-ArkanoProperty $f 'minBuild')))) { continue }
         if ($f -is [string]) { [pscustomobject]@{ File = $f; Optional = $false; Label = $f } }
         else {
             $label = Get-ArkanoProperty $f 'label'; if (-not $label) { $label = $f.file }

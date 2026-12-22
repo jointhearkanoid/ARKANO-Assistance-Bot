@@ -12,14 +12,14 @@ $script:SoftwareCatalog = $null
 $script:WingetAlreadyInstalled = @(-1978335189, -1978335135, -1978335212)
 
 function Get-ArkanoSoftwareCatalog {
-    if (-not $script:SoftwareCatalog) { $script:SoftwareCatalog = @((Get-ArkanoData -Name 'software').items) }
+    if (-not $script:SoftwareCatalog) { $script:SoftwareCatalog = @((Get-ArkanoData -Name 'software').items | Where-Object { (Get-ArkanoProperty $_ 'legacy') -or (Test-ArkanoTargetIncludes ([int](Get-ArkanoProperty $_ 'minBuild'))) }) }
     return $script:SoftwareCatalog
 }
 
 function Get-ArkanoSoftware {
     param([Parameter(Mandatory = $true)][string]$Id)
     $item = Get-ArkanoSoftwareCatalog | Where-Object { $_.id -ieq $Id } | Select-Object -First 1
-    if (-not $item) { throw "No existe el programa '$Id' en el catálogo." }
+    if (-not $item) { throw "No existe el programa '$Id' en el catálogo o no está disponible en esta versión de Windows." }
     return $item
 }
 
