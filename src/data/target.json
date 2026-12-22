@@ -1,5 +1,5 @@
 {
-  "system": "11",
-  "name": "Windows 11",
-  "maxBuild": 0
+  "system": "10",
+  "name": "Windows 10",
+  "maxBuild": 21999
 }
