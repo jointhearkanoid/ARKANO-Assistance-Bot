@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## Sin publicar
+## v1.0.1 (diciembre de 2026)
 
 - **Una rama por sistema**: `arkano-windows-11`, `arkano-windows-10`, `arkano-windows-8.1` y `arkano-windows-7`. Los módulos son los mismos en todas; `src/data/target.json` indica el sistema de cada rama.
 - Los menús y catálogos ocultan lo que no existe en ese sistema, en vez de mostrarlo como no disponible.
