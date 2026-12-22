@@ -1,4 +1,4 @@
-# ARKANO Assistance Bot for ArkanoidOS, v1.0 (Versión en PowerShell para Windows 11)🤖
+# ARKANO Assistance Bot for ArkanoidOS, v1.0 (Versión en PowerShell para Windows 7)🤖
 
 ¡Bienvenidos! Este es el repositorio oficial del ARKANO Assistance Bot for ArkanoidOS (anteriormente Resurrection OS) (su versión escrita en PowerShell), un script automatizado programado en PowerShell diseñado para facilitar la configuración inicial, personalización, optimización y modificación de ArkanoidOS, y que nuestros usuarios le saquen el máximo partido y jugo al usarlo.
 
@@ -19,12 +19,17 @@ Cada versión de Windows tiene su rama. Todas comparten el mismo código y sólo
 
 | Sistema | Rama |
 |:--|:--|
-| Windows 11 (esta rama) | [`arkano-windows-11`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-11) |
+| Windows 11 | [`arkano-windows-11`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-11) |
 | Windows 10 | [`arkano-windows-10`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-10) |
 | Windows 8.1 | [`arkano-windows-8.1`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-8.1) |
-| Windows 7 | [`arkano-windows-7`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-7) |
+| Windows 7 (esta rama) | [`arkano-windows-7`](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot/tree/arkano-windows-7) |
 
-Esta rama incluye todas las funciones.
+Lo que **no** se ofrece en Windows 7, porque ese sistema no lo tiene o no lo admite:
+
+* **Programas**: Google Chrome; Microsoft Edge; Brave; LibreWolf; Lively Wallpaper; Microsoft PowerToys.
+* **Personalización**: modo oscuro o claro; efectos de transparencia; temas oficiales (`.deskthemepack`); sugerencias en Inicio; alineación de la barra de tareas.
+* **Optimización**: Apagar el servicio de ubicación para tu cuenta y aplicaciones; Evitar que las aplicaciones innecesarias se autoinicien con el sistema; Desactivar el Xbox Game Bar; Desactivar la limitación de energía (Power Throttling); Deshabilitar Bloatware (apps no deseadas); Desactivar la sincronización; Desactivar el Game DVR (Xbox Game Bar, para grabar clips y capturar pantalla); Desactivar la telemetría (Modo suave); Desactivar optimizaciones de pantalla completa para el Game DVR; Deshabilitar aplicaciones en segundo plano (Modo suave); Desactivar Windows Security Health Hub; Desactivar efectos de transparencia; Desactivar servicios de Xbox; Desactivar el Administrador de mapas descargados; Desactivar TODA la ejecución en segundo plano.
+* **Caja de Herramientas**: DISM `/ScanHealth` y `/RestoreHealth`; análisis en línea de CHKDSK (`/scan`); Intel DSA.
 
 El sistema de cada rama se define en `src/data/target.json`. Los arreglos comunes se hacen en `arkano-windows-11` y se fusionan en las demás.
 
@@ -32,8 +37,7 @@ El sistema de cada rama se define en `src/data/target.json`. Los arreglos comune
 
 |               Versión                |  Nombre marketing   |         Build           |  Arquitectura  |                Ediciones              |
 |:-------------------------------------|--------------------:|:-----------------------:|:--------------:|:-------------------------------------:|
-| Windows 11 Insider Preview 23H2      | 2023 Update         | 22509+                  |                | Todas                                 |
-| Windows 11 22H2                      | 2022 Update         | 22621.1928+             |                | Todas                                 |
+| Windows 7 (Service Pack 1)           | Windows 7           | 7600.16385.090713-1255  | Todas          | Sólo Ultimate/Professional/Enterprise |
 
 ## Cómo ejecutarlo ▶️
 
@@ -119,18 +123,12 @@ O puedes preguntar en los canales de contacto oficiales de ArkanoidOS, o tambié
 Este script tipo bot ofrece una variedad de funcionalidades para facilitar la configuración inicial, la personalización, optimización y modificación útil en ArkanoidOS. Algunas de las características principales incluyen:
 
 - Descarga e instalación de programas: Para facilitar la configuración inicial en nuestro sistema, esta opción permite la descarga e instalación automatizada de varios programas útiles, tales como:
-    - Google Chrome
-    - Microsoft Edge
-    - Brave
     - Mozilla Firefox
-    - Navegador LibreWolf
     - VLC Media Player
     - K-Lite Codec Pack
     - Rainmeter (esta opción es recomendada sólo para los usuarios de ArkanoidOS + (Plus) y VIP)
-    - Lively Wallpaper (esta opción es recomendada sólo para los usuarios de ArkanoidOS + (Plus) y VIP)
     - 7-Zip
     - IDM (Internet Download Manager)
-    - Microsoft PowerToys (sólo utilizable en ediciones y versiones de ArkanoidOS basadas en versiones de Windows compatibles con Microsoft PowerToys)
 
 - Configuración de la personalización: Permite ajustar la apariencia y el funcionamiento del sistema operativo, como la instalación de skins de Rainmeter, la personalización del Explorador de archivos y la gestión de aplicaciones predeterminadas.
 
@@ -156,61 +154,34 @@ A medida que la demanda lo pida (es decir, a medida que los usuarios de Arkanoid
 El menú principal del bot ofrece las siguientes opciones:
 
 1. Descarga / Instalación de programas:
-    - Google Chrome
-    - Microsoft Edge
     - Mozilla Firefox
-    - Navegador LibreWolf
     - VLC Media Player
     - K-Lite Codec Pack
     - Rainmeter (esta opción es recomendada sólo para los usuarios de ArkanoidOS + (Plus) y VIP)
-    - Lively Wallpaper (esta opción es recomendada sólo para los usuarios de ArkanoidOS + (Plus) y VIP)
     - 7-Zip
     - IDM (Internet Download Manager)
-    - Microsoft PowerToys (sólo utilizable en ediciones y versiones de ArkanoidOS basadas en versiones de Windows compatibles con Microsoft PowerToys)
 
 2. Configurar la personalización:
-   - Activar el modo oscuro o claro para todas las aplicaciones (sólo para ArkanoidOS 10 y 11)
-   - Activar/Desactivar efectos de transparencia
    - Cambiar el color de énfasis del sistema
-   - Aplicar los temas para Windows oficiales de ArkanoidOS
-   - Desactivar Mostrar sugerencias ocasionalmente en Inicio
    - Cambiar fuente del sistema
    - Instalar skin de Rainmeter (sólo si está instalado)
-   - Cambiar la alineación de la barra de tareas
 
 3. Optimización del sistema:
-   - Apagar el servicio de ubicación para tu cuenta y aplicaciones
    - Añadir prioridad en el Registro de Windows para los juegos
-   - Evitar que las aplicaciones innecesarias se autoinicien con el sistema
-   - Desactivar el Xbox Game Bar
-   - Desactivar la limitación de energía (Power Throttling)
-   - Deshabilitar Bloatware (apps no deseadas)
-   - Desactivar la sincronización
-   - Desactivar el Game DVR (Xbox Game Bar, para grabar clips y capturar pantalla)
-   - Desactivar la telemetría (Modo suave)
-   - Desactivar optimizaciones de pantalla completa para el Game DVR
-   - Deshabilitar aplicaciones en segundo plano
    - Aplicar tweaks de rendimiento generales (priorizar reloj del sistema, mejorar tiempo de apagado, cierre de servicios previo a apagado, etc.)
    - Habilitar paginaciones grandes para mejores niveles de FPS para juegos populares (Warframe, League of Legends, The Witcher 3 y GTA V)
    - Optimizar la conexión a Internet (limitar las conexiones simultáneas permitidas, activar envío de datos no bloqueantes, etc.)
    - Personalizar la rapidez, fluidez y apariencia del cursor del mouse
    - Aumentar tu rendimiento al 20% (ArkanoidOS Rocket Boost Mode)
    - Desactivar Windows Search
-   - Desactivar Windows Security Health Hub
    - Desactivar Servicios de diagnóstico
    - Desactivar la telemetría (Modo AGRESIVO)
-   - Desactivar efectos de transparencia
-   - Desactivar servicios de Xbox
    - Desactivar Windows Defender (¡por completo!)
    - Establecer en ALTA la prioridad de la CPU y la GPU
-   - Desactivar el Administrador de mapas descargados
-   - Desactivar TODA la ejecución en segundo plano
 
 4. Caja de Herramientas de ArkanoidOS / ArkanoidOS Toolbox:
    - Ejecutar CHKDSK
    - Ejecutar la herramienta SFC (System File Checker)
-   - Escanear el sistema en busca de daños (argumento /ScanHealth de DISM (Herramienta Administración y mantenimiento de imágenes de implementación))
-   - Escanear el sistema en busca de daños y repararlos (argumento /RestoreHealth de DISM (Herramienta Administración y mantenimiento de imágenes de implementación))
    - Ejecutar DISKPART (Administrador de discos, volúmenes y particiones desde la línea de comandos)
    - Liberar espacio en disco (ejecutar cleanmgr)
    - Activar Office
@@ -221,7 +192,6 @@ El menú principal del bot ofrece las siguientes opciones:
    - Matar o terminar procesos o árboles de procesos activos
    - Ejecuta el WinSAT (hacer un benchmark del PC)
    - Detectar, descargar y actualizar controladores/drivers (Método DriversCloud)
-   - Detectar, descargar y actualizar controladores/drivers (Método Intel DSA (Driver & Support Assistant))
    - Realiza un ping de la red (ping google.com)
    - Limpiar archivos temporales
      
