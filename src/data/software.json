@@ -1,0 +1,214 @@
+{
+  "_comment": "Catálogo de programas del ARKANO Assistance Bot. Lo usan la versión de consola y la futura GUI. source.type: url | github | scrape | page. Las claves de 'sources' son arquitecturas (x64, x86, arm64) o 'any'.",
+  "items": [
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "category": "Navegadores",
+      "winget": "Google.Chrome",
+      "minBuild": 10240,
+      "installer": { "type": "msi", "silentArgs": "/qn /norestart" },
+      "sources": {
+        "x64": { "type": "url", "url": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise64.msi" },
+        "x86": { "type": "url", "url": "https://dl.google.com/dl/chrome/install/googlechromestandaloneenterprise.msi" },
+        "arm64": { "type": "page", "url": "https://www.google.com/chrome/" }
+      },
+      "detect": {
+        "paths": [ "%ProgramW6432%\\Google\\Chrome\\Application\\chrome.exe", "%ProgramFiles(x86)%\\Google\\Chrome\\Application\\chrome.exe", "%LOCALAPPDATA%\\Google\\Chrome\\Application\\chrome.exe" ],
+        "displayName": "^Google Chrome$"
+      },
+      "notes": "Las versiones actuales de Chrome requieren Windows 10 o superior."
+    },
+    {
+      "id": "edge",
+      "name": "Microsoft Edge",
+      "category": "Navegadores",
+      "winget": "Microsoft.Edge",
+      "minBuild": 10240,
+      "installer": { "type": "exe", "silentArgs": "/silent /install" },
+      "sources": {
+        "any": { "type": "url", "url": "https://c2rsetup.officeapps.live.com/c2r/downloadEdge.aspx?platform=Default&source=EdgeStablePage&Channel=Stable&language=es&brand=M100" }
+      },
+      "detect": {
+        "paths": [ "%ProgramFiles(x86)%\\Microsoft\\Edge\\Application\\msedge.exe", "%ProgramW6432%\\Microsoft\\Edge\\Application\\msedge.exe" ],
+        "displayName": "^Microsoft Edge$"
+      },
+      "notes": "Edge ya viene incluido en Windows 10/11; esta opción lo reinstala o repara."
+    },
+    {
+      "id": "brave",
+      "name": "Brave",
+      "category": "Navegadores",
+      "winget": "Brave.Brave",
+      "minBuild": 10240,
+      "installer": { "type": "exe", "silentArgs": "/silent /install" },
+      "sources": {
+        "x64": { "type": "url", "url": "https://laptop-updates.brave.com/latest/winx64" },
+        "arm64": { "type": "url", "url": "https://laptop-updates.brave.com/latest/winarm64" },
+        "x86": { "type": "page", "url": "https://brave.com/download/" }
+      },
+      "detect": {
+        "paths": [ "%ProgramW6432%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe", "%ProgramFiles(x86)%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe", "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\Application\\brave.exe" ],
+        "displayName": "^Brave"
+      }
+    },
+    {
+      "id": "firefox",
+      "name": "Mozilla Firefox",
+      "category": "Navegadores",
+      "winget": "Mozilla.Firefox.es-ES",
+      "minBuild": 7600,
+      "installer": { "type": "exe", "silentArgs": "/S" },
+      "sources": {
+        "x64": { "type": "url", "url": "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64&lang=es-ES" },
+        "x86": { "type": "url", "url": "https://download.mozilla.org/?product=firefox-latest-ssl&os=win&lang=es-ES" },
+        "arm64": { "type": "url", "url": "https://download.mozilla.org/?product=firefox-latest-ssl&os=win64-aarch64&lang=es-ES" }
+      },
+      "legacy": {
+        "maxBuild": 9600,
+        "note": "En Windows 7/8.1 se instala Firefox ESR 115, la última rama compatible.",
+        "sources": {
+          "x64": { "type": "url", "url": "https://download.mozilla.org/?product=firefox-esr115-latest-ssl&os=win64&lang=es-ES" },
+          "x86": { "type": "url", "url": "https://download.mozilla.org/?product=firefox-esr115-latest-ssl&os=win&lang=es-ES" }
+        }
+      },
+      "detect": {
+        "paths": [ "%ProgramW6432%\\Mozilla Firefox\\firefox.exe", "%ProgramFiles(x86)%\\Mozilla Firefox\\firefox.exe" ],
+        "displayName": "^Mozilla Firefox"
+      }
+    },
+    {
+      "id": "librewolf",
+      "name": "Navegador LibreWolf",
+      "category": "Navegadores",
+      "winget": "LibreWolf.LibreWolf",
+      "minBuild": 10240,
+      "installer": { "type": "exe", "silentArgs": "/S" },
+      "sources": {
+        "any": { "type": "page", "url": "https://librewolf.net/installation/windows/" }
+      },
+      "detect": {
+        "paths": [ "%ProgramW6432%\\LibreWolf\\librewolf.exe", "%ProgramFiles(x86)%\\LibreWolf\\librewolf.exe" ],
+        "displayName": "^LibreWolf"
+      },
+      "notes": "Se instala mediante winget. Si winget no está disponible, se abrirá la página oficial de descarga."
+    },
+    {
+      "id": "vlc",
+      "name": "VLC Media Player",
+      "category": "Multimedia",
+      "winget": "VideoLAN.VLC",
+      "minBuild": 7600,
+      "installer": { "type": "exe", "silentArgs": "/L=1034 /S" },
+      "sources": {
+        "x64": { "type": "scrape", "page": "https://get.videolan.org/vlc/last/win64/", "pattern": "vlc-[0-9.]+-win64\\.exe", "baseUrl": "https://get.videolan.org/vlc/last/win64/" },
+        "x86": { "type": "scrape", "page": "https://get.videolan.org/vlc/last/win32/", "pattern": "vlc-[0-9.]+-win32\\.exe", "baseUrl": "https://get.videolan.org/vlc/last/win32/" },
+        "arm64": { "type": "scrape", "page": "https://get.videolan.org/vlc/last/win64/", "pattern": "vlc-[0-9.]+-win64\\.exe", "baseUrl": "https://get.videolan.org/vlc/last/win64/" }
+      },
+      "detect": {
+        "paths": [ "%ProgramW6432%\\VideoLAN\\VLC\\vlc.exe", "%ProgramFiles(x86)%\\VideoLAN\\VLC\\vlc.exe" ],
+        "displayName": "^VLC media player"
+      }
+    },
+    {
+      "id": "klite",
+      "name": "K-Lite Codec Pack (Standard)",
+      "category": "Multimedia",
+      "winget": "CodecGuide.K-LiteCodecPack.Standard",
+      "minBuild": 7600,
+      "installer": { "type": "exe", "silentArgs": "/VERYSILENT /NORESTART /SUPPRESSMSGBOXES" },
+      "sources": {
+        "any": { "type": "scrape", "page": "https://codecguide.com/download_k-lite_codec_pack_standard.htm", "pattern": "https?://files\\d*\\.codecguide\\.com/K-Lite_Codec_Pack_\\d+_Standard\\.exe", "fallbackPage": "https://codecguide.com/download_k-lite_codec_pack_standard.htm" }
+      },
+      "detect": {
+        "paths": [ "%ProgramFiles(x86)%\\K-Lite Codec Pack\\Tools\\CodecTweakTool.exe", "%ProgramW6432%\\K-Lite Codec Pack\\Tools\\CodecTweakTool.exe" ],
+        "displayName": "^K-Lite"
+      }
+    },
+    {
+      "id": "rainmeter",
+      "name": "Rainmeter",
+      "category": "Personalización",
+      "winget": "Rainmeter.Rainmeter",
+      "minBuild": 7601,
+      "recommendedTiers": [ "Plus", "VIP" ],
+      "installer": { "type": "exe", "silentArgs": "/S /AUTOSTARTUP=1 /RESTART=0" },
+      "sources": {
+        "any": { "type": "github", "repo": "rainmeter/rainmeter", "assetPattern": "(?i)^Rainmeter-.*\\.exe$", "fallbackPage": "https://www.rainmeter.net/" }
+      },
+      "detect": {
+        "paths": [ "%ProgramW6432%\\Rainmeter\\Rainmeter.exe", "%ProgramFiles(x86)%\\Rainmeter\\Rainmeter.exe" ],
+        "displayName": "^Rainmeter"
+      }
+    },
+    {
+      "id": "lively",
+      "name": "Lively Wallpaper",
+      "category": "Personalización",
+      "winget": "rocksdanister.LivelyWallpaper",
+      "minBuild": 18362,
+      "architectures": [ "x64", "arm64" ],
+      "recommendedTiers": [ "Plus", "VIP" ],
+      "installer": { "type": "exe", "silentArgs": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" },
+      "sources": {
+        "any": { "type": "github", "repo": "rocksdanister/lively", "assetPattern": "(?i)lively.*setup.*\\.exe$", "fallbackPage": "https://www.rocksdanister.com/lively/" }
+      },
+      "detect": {
+        "paths": [ "%LOCALAPPDATA%\\Programs\\Lively Wallpaper\\Lively.exe", "%ProgramW6432%\\Lively Wallpaper\\Lively.exe" ],
+        "displayName": "^Lively Wallpaper"
+      },
+      "notes": "Requiere Windows 10 1903 o superior."
+    },
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "category": "Utilidades",
+      "winget": "7zip.7zip",
+      "minBuild": 7600,
+      "installer": { "type": "exe", "silentArgs": "/S" },
+      "sources": {
+        "x64": { "type": "github", "repo": "ip7z/7zip", "assetPattern": "^7z\\d+-x64\\.exe$", "fallbackPage": "https://www.7-zip.org/download.html" },
+        "x86": { "type": "github", "repo": "ip7z/7zip", "assetPattern": "^7z\\d+\\.exe$", "fallbackPage": "https://www.7-zip.org/download.html" },
+        "arm64": { "type": "github", "repo": "ip7z/7zip", "assetPattern": "^7z\\d+-arm64\\.exe$", "fallbackPage": "https://www.7-zip.org/download.html" }
+      },
+      "detect": {
+        "paths": [ "%ProgramW6432%\\7-Zip\\7zFM.exe", "%ProgramFiles(x86)%\\7-Zip\\7zFM.exe" ],
+        "displayName": "^7-Zip"
+      }
+    },
+    {
+      "id": "idm",
+      "name": "IDM (Internet Download Manager)",
+      "category": "Utilidades",
+      "winget": "Tonec.InternetDownloadManager",
+      "minBuild": 7600,
+      "installer": { "type": "exe", "silentArgs": "/skipdlgs" },
+      "sources": {
+        "any": { "type": "scrape", "page": "https://www.internetdownloadmanager.com/download.html", "pattern": "https?://[^\"'\\s<>]+?idman\\d+build\\d+\\.exe", "fallbackPage": "https://www.internetdownloadmanager.com/download.html" }
+      },
+      "detect": {
+        "paths": [ "%ProgramFiles(x86)%\\Internet Download Manager\\IDMan.exe", "%ProgramW6432%\\Internet Download Manager\\IDMan.exe" ],
+        "displayName": "^Internet Download Manager"
+      },
+      "notes": "IDM es un programa de pago con 30 días de prueba; necesitarás una licencia para seguir usándolo."
+    },
+    {
+      "id": "powertoys",
+      "name": "Microsoft PowerToys",
+      "category": "Utilidades",
+      "winget": "Microsoft.PowerToys",
+      "minBuild": 19041,
+      "architectures": [ "x64", "arm64" ],
+      "installer": { "type": "exe", "silentArgs": "/quiet /norestart" },
+      "sources": {
+        "x64": { "type": "github", "repo": "microsoft/PowerToys", "assetPattern": "(?i)^PowerToysSetup-[\\d.]+-x64\\.exe$", "fallbackPage": "https://learn.microsoft.com/windows/powertoys/install" },
+        "arm64": { "type": "github", "repo": "microsoft/PowerToys", "assetPattern": "(?i)^PowerToysSetup-[\\d.]+-arm64\\.exe$", "fallbackPage": "https://learn.microsoft.com/windows/powertoys/install" }
+      },
+      "detect": {
+        "paths": [ "%ProgramW6432%\\PowerToys\\PowerToys.exe", "%LOCALAPPDATA%\\PowerToys\\PowerToys.exe" ],
+        "displayName": "^PowerToys"
+      },
+      "notes": "Requiere Windows 10 versión 2004 (build 19041) o superior, o Windows 11, de 64 bits."
+    }
+  ]
+}

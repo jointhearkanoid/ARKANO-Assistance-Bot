@@ -1,0 +1,373 @@
+{
+  "_comment": "Catálogo de ajustes de optimización. 'files': nombre de un archivo de src/assets/reg_files, u objeto { file, optional, label } (los opcionales no se aplican en el modo 'Aplicar todo'). 'flags': entradas que se señalan en el selector con su motivo; NO se eliminan. key = texto contenido en la ruta de la clave, name = nombre del valor ('*' = cualquiera, '' = clave borrada). defaultSelected = si se marca por defecto en el modo personalizado; offIfStore = desmarcar si la Microsoft Store está presente. risk: bajo | medio | alto. postActions: stopServices, disableTasks, powerPlan, defenderRealtimeOff. followUp: startupManager, bloatRemoval. category: id de la lista categories (agrupa los ajustes en la GUI).",
+  "categories": [
+    { "id": "performance", "name": "Rendimiento", "glyph": "E945", "description": "Energía, servicios y ajustes generales para que el sistema responda más rápido." },
+    { "id": "games", "name": "Juegos", "glyph": "E7FC", "description": "Prioridad para los juegos, Game Bar, Game DVR y servicios de Xbox." },
+    { "id": "background", "name": "Inicio y segundo plano", "glyph": "E7E8", "description": "Apps que se inician con Windows o se ejecutan en segundo plano, y bloatware." },
+    { "id": "privacy", "name": "Privacidad y telemetría", "glyph": "E72E", "description": "Telemetría, diagnósticos, sincronización y ubicación." },
+    { "id": "network", "name": "Internet", "glyph": "E774", "description": "Ajustes de la conexión a Internet." },
+    { "id": "interface", "name": "Interfaz y extras", "glyph": "E771", "description": "Transparencia, cursor del mouse y menú contextual." },
+    { "id": "security", "name": "Seguridad", "glyph": "EA18", "description": "Windows Defender y el centro de seguridad. ¡Úsalos con precaución!" }
+  ],
+  "items": [
+    {
+      "id": "location-off",
+      "category": "privacy",
+      "name": "Apagar el servicio de ubicación para tu cuenta y aplicaciones",
+      "files": [ "Turn_Off_Location_service_for_your_account_and_apps.reg" ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "description": [ "Las aplicaciones dejarán de acceder a tu ubicación (mapas, clima, etc.)." ]
+    },
+    {
+      "id": "games-priority",
+      "category": "games",
+      "name": "Añadir prioridad en el Registro de Windows para los juegos",
+      "files": [ "4. Priorizar juegos.reg" ],
+      "minBuild": 7600,
+      "risk": "bajo",
+      "description": [ "Da más prioridad de CPU, GPU y disco a los juegos dentro del programador multimedia de Windows." ]
+    },
+    {
+      "id": "startup-reduce",
+      "category": "background",
+      "name": "Evitar que las aplicaciones innecesarias se autoinicien con el sistema",
+      "files": [
+        "Evitar apps innecesarias se inicien automáticamente.reg",
+        { "file": "ARKANO extra - Evitar autoinicio.reg", "optional": true, "label": "Extra ARKANO: no reabrir apps al iniciar sesión y sin precarga de Edge" }
+      ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "followUp": "startupManager",
+      "description": [
+        "Impide que las apps se ejecuten en segundo plano al iniciar el sistema.",
+        "Después podrás elegir uno por uno qué programas no deben iniciar con Windows."
+      ]
+    },
+    {
+      "id": "gamebar-off",
+      "category": "games",
+      "name": "Desactivar el Xbox Game Bar",
+      "files": [
+        "Desactivar la barra de juegos (opcional).reg",
+        { "file": "ARKANO extra - Game Bar sin avisos (Windows 11).reg", "optional": true, "label": "Extra ARKANO: evitar el aviso 'ms-gamingoverlay' de Windows 11" }
+      ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "description": [ "Desactiva el Game Bar (Win + G) y la captura de juegos." ]
+    },
+    {
+      "id": "power-throttling-off",
+      "category": "performance",
+      "name": "Desactivar la limitación de energía (Power Throttling)",
+      "files": [ "10. Deshabilitar limitación de energía.reg" ],
+      "minBuild": 16299,
+      "risk": "medio",
+      "rebootRequired": true,
+      "warnTiers": [ "Plus", "VIP", "Full" ],
+      "description": [
+        "Desactiva la limitación de energía que Windows aplica a los procesos en segundo plano.",
+        "Recomendado sólo para PCs de recursos bajos o bajos-medios con ArkanoidOS Go.",
+        "En portátiles aumenta el consumo de batería."
+      ]
+    },
+    {
+      "id": "bloatware-off",
+      "category": "background",
+      "name": "Deshabilitar Bloatware (apps no deseadas)",
+      "files": [ "6. Deshabilitar Bloatware (apps no deseadas).reg" ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "followUp": "bloatRemoval",
+      "description": [
+        "Impide que Windows instale por su cuenta apps promocionadas y sugerencias.",
+        "Después podrás desinstalar (sólo para tu usuario) las apps preinstaladas más comunes."
+      ]
+    },
+    {
+      "id": "sync-off",
+      "category": "privacy",
+      "name": "Desactivar la sincronización",
+      "files": [ "2. Deshabilitar Sincronización.reg" ],
+      "minBuild": 9200,
+      "risk": "bajo",
+      "description": [ "Deja de sincronizar temas, contraseñas, idioma y configuración con tu cuenta Microsoft." ]
+    },
+    {
+      "id": "gamedvr-off",
+      "category": "games",
+      "name": "Desactivar el Game DVR (Xbox Game Bar, para grabar clips y capturar pantalla)",
+      "files": [ "11. Desactivar Game DVR.reg" ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "description": [ "Desactiva la grabación en segundo plano de partidas, que consume recursos durante los juegos." ]
+    },
+    {
+      "id": "telemetry-soft",
+      "category": "privacy",
+      "name": "Desactivar la telemetría (Modo suave)",
+      "files": [ "3. Deshabilitar Telemetria.reg" ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "flags": [
+        { "key": "ConsentStore\\userNotificationListener", "name": "Value", "reason": "Las apps (p. ej. Enlace Móvil o smartwatches) no podrán leer tus notificaciones.", "defaultSelected": true },
+        { "key": "ConsentStore\\location", "name": "Value", "reason": "También apaga la ubicación para las apps.", "defaultSelected": true }
+      ],
+      "description": [
+        "Reduce la telemetría, la publicidad personalizada y las sugerencias de Windows Spotlight.",
+        "Si buscas algo más agresivo, usa 'Desactivar la telemetría (Modo AGRESIVO)'."
+      ]
+    },
+    {
+      "id": "fso-off",
+      "category": "games",
+      "name": "Desactivar optimizaciones de pantalla completa para el Game DVR",
+      "files": [ "9. Deshabilitar optimizaciones de pantalla completa.reg" ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "flags": [
+        { "key": "GameConfigStore\\Children", "name": "", "reason": "Borra la configuración guardada por juego del Game DVR (se exporta antes a la copia de seguridad).", "defaultSelected": true },
+        { "key": "GameConfigStore\\Parents", "name": "", "reason": "Borra la configuración guardada por juego del Game DVR (se exporta antes a la copia de seguridad).", "defaultSelected": true }
+      ],
+      "description": [ "Fuerza la pantalla completa exclusiva en los juegos (puede reducir la latencia)." ]
+    },
+    {
+      "id": "background-soft",
+      "category": "background",
+      "name": "Deshabilitar aplicaciones en segundo plano (Modo suave)",
+      "files": [ "7. Deshabiliatr apps en segundo plano.reg" ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "description": [
+        "Impide que las apps de la Tienda se ejecuten en segundo plano para tu usuario.",
+        "Si buscas algo más agresivo, usa 'Desactivar TODA la ejecución en segundo plano'."
+      ]
+    },
+    {
+      "id": "general-tweaks",
+      "category": "performance",
+      "name": "Aplicar tweaks de rendimiento generales (priorizar reloj del sistema, mejorar tiempo de apagado, cierre de servicios previo a apagado, etc.)",
+      "files": [ "Tweakes.reg" ],
+      "minBuild": 7600,
+      "risk": "medio",
+      "rebootRequired": true,
+      "flags": [
+        { "key": "LanmanServer\\Parameters", "name": "AutoShareWks", "reason": "Desactiva los recursos compartidos administrativos (C$, ADMIN$): afecta a la administración remota en redes de empresa.", "defaultSelected": true },
+        { "key": "Control Panel\\Mouse", "name": "*", "reason": "También cambia la sensibilidad y las curvas del mouse (igual que 'mousefix').", "defaultSelected": true },
+        { "key": "Tcpip\\Parameters", "name": "*", "reason": "Ajustes TCP/IP que también aplica 'Optimizar la conexión a Internet' (con valores distintos).", "defaultSelected": true }
+      ],
+      "description": [
+        "- Priorizar el reloj del sistema y las aplicaciones en primer plano.",
+        "- Mejorar el tiempo de apagado y el cierre de servicios previo al apagado.",
+        "- Acelerar el arranque, NTFS, el Explorador y la red local."
+      ]
+    },
+    {
+      "id": "large-pages",
+      "category": "games",
+      "name": "Habilitar paginaciones grandes para mejores niveles de FPS para juegos populares (Warframe, League of Legends, The Witcher 3 y GTA V)",
+      "files": [ "fpsboost.reg" ],
+      "minBuild": 7600,
+      "risk": "bajo",
+      "description": [ "Activa las páginas grandes de memoria para Warframe, League of Legends, The Witcher 3 y GTA V." ]
+    },
+    {
+      "id": "internet-optimize",
+      "category": "network",
+      "name": "Optimizar la conexión a Internet (limitar las conexiones simultáneas permitidas, activar envío de datos no bloqueantes, etc.)",
+      "files": [ "Internet.reg" ],
+      "minBuild": 7600,
+      "risk": "medio",
+      "rebootRequired": true,
+      "flags": [
+        { "key": "Tcpip\\Parameters", "name": "DhcpNameServer", "reason": "Vacía los servidores DNS recibidos por DHCP: puede dejarte sin resolución de nombres hasta renovar la IP.", "defaultSelected": false },
+        { "key": "Tcpip\\Parameters", "name": "DefaultTTL", "reason": "TTL de 32 saltos (Windows usa 128): algunos servidores lejanos podrían no responder.", "defaultSelected": false },
+        { "key": "Tcpip\\Parameters", "name": "MTU", "reason": "MTU fija de 1500: puede romper conexiones PPPoE, VPN o 4G que necesitan una MTU menor.", "defaultSelected": false },
+        { "key": "Tcpip\\Parameters", "name": "EnableConnectionRateLimiting", "reason": "El archivo lo define dos veces (0 y 1); se aplica el último valor (1 = limitar).", "defaultSelected": true },
+        { "key": "LanmanServer\\Parameters", "name": "AutoShareWks", "reason": "Desactiva los recursos compartidos administrativos (C$, ADMIN$).", "defaultSelected": true },
+        { "key": "LanmanServer\\Parameters", "name": "AutoShareServer", "reason": "Desactiva los recursos compartidos administrativos en ediciones Server.", "defaultSelected": true },
+        { "key": "LanmanServer\\Parameters", "name": "Hidden", "reason": "Oculta este equipo en la lista de equipos de la red local.", "defaultSelected": true },
+        { "key": "Control\\Nsi\\", "name": "*", "reason": "Bloques binarios de parámetros TCP globales tomados de otra versión de Windows: pueden no coincidir con la tuya.", "defaultSelected": false },
+        { "key": "NDIS\\Parameters", "name": "MaxNumRssCpus", "reason": "Limita a 4 los núcleos que procesan el tráfico de red (en CPUs de muchos núcleos puede reducir el rendimiento).", "defaultSelected": true }
+      ],
+      "description": [
+        "- Limitar/ajustar las conexiones simultáneas permitidas por servidor.",
+        "- Activar el envío de datos no bloqueante y numerosos ajustes TCP/DNS.",
+        "Puedes consultar todo lo que realiza el tweak en la Base de Conocimientos."
+      ]
+    },
+    {
+      "id": "mouse-tweaks",
+      "category": "interface",
+      "name": "Personalizar la rapidez, fluidez y apariencia del cursor del mouse",
+      "files": [ "mousefix.reg" ],
+      "minBuild": 7600,
+      "risk": "bajo",
+      "description": [ "Mejora la rapidez, fluidez y respuesta del cursor del mouse.", "Se aplica por completo al cerrar y volver a iniciar sesión." ]
+    },
+    {
+      "id": "rocket-boost",
+      "category": "performance",
+      "name": "Aumentar tu rendimiento al 20% (ArkanoidOS Rocket Boost Mode)",
+      "files": [ "aumenta un 20% de rendimiento.reg" ],
+      "minBuild": 7600,
+      "risk": "medio",
+      "rebootRequired": true,
+      "postActions": [ { "type": "powerPlan" } ],
+      "description": [
+        "Activa el plan de energía de máximo rendimiento, desactiva la limitación de energía,",
+        "prioriza las apps en primer plano y reduce animaciones. Úsalo como medida de emergencia:",
+        "aumenta el consumo de energía y la temperatura del equipo."
+      ]
+    },
+    {
+      "id": "search-off",
+      "category": "performance",
+      "name": "Desactivar Windows Search",
+      "files": [ "block search.reg" ],
+      "minBuild": 7600,
+      "risk": "medio",
+      "postActions": [ { "type": "stopServices", "services": [ "WSearch" ] } ],
+      "description": [ "Desactiva la indexación de archivos y la búsqueda web en el menú Inicio.", "Las búsquedas seguirán funcionando, pero más lentas en carpetas grandes y en Outlook." ]
+    },
+    {
+      "id": "security-health-off",
+      "category": "security",
+      "name": "Desactivar Windows Security Health Hub",
+      "files": [ "block security health.reg" ],
+      "minBuild": 15063,
+      "risk": "alto",
+      "rebootRequired": true,
+      "description": [ "Desactiva el servicio de estado de Seguridad de Windows, su icono en la bandeja y sus avisos.", "Dejarás de ver alertas sobre el estado de protección del equipo." ]
+    },
+    {
+      "id": "diagnostics-off",
+      "category": "privacy",
+      "name": "Desactivar Servicios de diagnóstico",
+      "files": [ "block diagnostic.reg" ],
+      "minBuild": 7600,
+      "risk": "medio",
+      "rebootRequired": true,
+      "postActions": [ { "type": "stopServices", "services": [ "DiagTrack", "dmwappushservice", "diagsvc", "DPS", "WdiServiceHost", "WdiSystemHost" ] } ],
+      "description": [ "Desactiva los servicios de diagnóstico y seguimiento.", "Los solucionadores de problemas de Windows dejarán de funcionar hasta revertir el ajuste." ]
+    },
+    {
+      "id": "telemetry-aggressive",
+      "category": "privacy",
+      "name": "Desactivar la telemetría (Modo AGRESIVO)",
+      "files": [ "block telemetria 1.reg", "block telemetria 2.reg", "block telemetry pro.reg", "Disable Telemetry Services.reg", "telemetry block 3.reg" ],
+      "minBuild": 7600,
+      "risk": "medio",
+      "rebootRequired": true,
+      "postActions": [
+        { "type": "stopServices", "services": [ "DiagTrack", "dmwappushservice" ] },
+        { "type": "disableTasks", "tasks": [
+          "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser",
+          "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater",
+          "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+          "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip",
+          "\\Microsoft\\Windows\\Autochk\\Proxy",
+          "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector",
+          "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient",
+          "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload"
+        ] }
+      ],
+      "description": [
+        "Este tweak desactiva TODA la telemetría: directivas, CEIP, inventario, informes de error,",
+        "publicidad, historial de actividad, servicios y tareas programadas.",
+        "Si buscas algo más gentil, usa 'Desactivar la telemetría (Modo suave)'."
+      ]
+    },
+    {
+      "id": "transparency-off",
+      "category": "interface",
+      "name": "Desactivar efectos de transparencia",
+      "files": [ "8. Deshabilitar Transparencia.reg" ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "restartExplorer": true,
+      "description": [ "Quita la transparencia de la barra de tareas, Inicio y ventanas (ahorra recursos de GPU)." ]
+    },
+    {
+      "id": "xbox-services-off",
+      "category": "games",
+      "name": "Desactivar servicios de Xbox",
+      "files": [ "Disable Xbox Services.reg" ],
+      "minBuild": 10240,
+      "risk": "medio",
+      "postActions": [
+        { "type": "stopServices", "services": [ "XblAuthManager", "XblGameSave", "XboxNetApiSvc", "XboxGipSvc" ] },
+        { "type": "disableTasks", "tasks": [ "\\Microsoft\\XblGameSave\\XblGameSaveTask" ] }
+      ],
+      "description": [ "Desactiva los servicios de Xbox Live, guardado en la nube y accesorios.", "No lo uses si juegas con Xbox / Game Pass o usas mandos Xbox inalámbricos." ]
+    },
+    {
+      "id": "defender-off",
+      "category": "security",
+      "name": "Desactivar Windows Defender (¡por completo!)",
+      "files": [ "1 Disable UAC.reg", "Disable SmartScreen.reg", "Disable Windows Defender.reg" ],
+      "minBuild": 7600,
+      "risk": "alto",
+      "rebootRequired": true,
+      "precheck": "defender",
+      "postActions": [ { "type": "defenderRealtimeOff" } ],
+      "flags": [
+        { "key": "Policies\\System", "name": "EnableLUA", "reason": "Desactiva el UAC. Si la Microsoft Store está presente (p. ej. ArkanoidOS+), las apps de la Tienda/UWP dejarán de abrir.", "defaultSelected": true, "offIfStore": true }
+      ],
+      "description": [
+        "Este tweak deshabilitará POR COMPLETO a Windows Defender, SmartScreen y el UAC.",
+        "Una vez aplicado, te recomiendo encarecidamente instalar un antivirus de terceros,",
+        "así mantienes tu equipo protegido."
+      ]
+    },
+    {
+      "id": "cpu-gpu-priority",
+      "category": "games",
+      "name": "Establecer en ALTA la prioridad de la CPU y la GPU",
+      "files": [ "poner prioridad alta gpu y cpu.reg" ],
+      "minBuild": 7600,
+      "risk": "bajo",
+      "rebootRequired": true,
+      "description": [ "Asigna prioridad alta de CPU y GPU a juegos y tareas multimedia, y prioriza el primer plano." ]
+    },
+    {
+      "id": "maps-manager-off",
+      "category": "privacy",
+      "name": "Desactivar el Administrador de mapas descargados",
+      "files": [ "quitar mapas descargados.reg" ],
+      "minBuild": 10240,
+      "risk": "bajo",
+      "postActions": [
+        { "type": "stopServices", "services": [ "MapsBroker" ] },
+        { "type": "disableTasks", "tasks": [ "\\Microsoft\\Windows\\Maps\\MapsUpdateTask", "\\Microsoft\\Windows\\Maps\\MapsToastTask" ] }
+      ],
+      "description": [ "Desactiva el servicio y las actualizaciones automáticas de mapas sin conexión." ]
+    },
+    {
+      "id": "background-all-off",
+      "category": "background",
+      "name": "Desactivar TODA la ejecución en segundo plano",
+      "files": [ "quitar aplicaciones en segundo plano (toda las apps).reg" ],
+      "minBuild": 10240,
+      "risk": "medio",
+      "flags": [
+        { "key": "Policies\\Microsoft\\Edge", "name": "*", "reason": "Edge mostrará 'Administrado por tu organización'.", "defaultSelected": true },
+        { "key": "Policies\\Google\\Chrome", "name": "*", "reason": "Chrome mostrará 'Administrado por tu organización'.", "defaultSelected": true }
+      ],
+      "description": [
+        "Bloquea la ejecución en segundo plano de todas las apps (también Edge y Chrome).",
+        "Algunas apps dejarán de mostrar notificaciones hasta que las abras.",
+        "Si buscas algo más gentil, usa 'Deshabilitar aplicaciones en segundo plano (Modo suave)'."
+      ]
+    },
+    {
+      "id": "kill-not-responding-menu",
+      "category": "interface",
+      "name": "Extra: añadir 'Kill all not responding tasks' al menú contextual del Escritorio",
+      "files": [ "Add_Kill_all_not_responding_tasks_to_desktop_context_menu.reg" ],
+      "minBuild": 7600,
+      "risk": "bajo",
+      "description": [ "Añade al clic derecho del Escritorio una opción para cerrar todas las apps que no responden." ]
+    }
+  ]
+}

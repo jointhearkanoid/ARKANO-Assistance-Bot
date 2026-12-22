@@ -7,8 +7,12 @@ Este bot ya vendrá incorporado en futuros releases de ArkanoidOS, pero si plane
 
 * Si tu sistema es Windows 11, escoge el archivo **ARKANO-Assistance-Bot-ArkOS-Installer_Win11_x64.exe**
 * Si tu sistema es Windows 10, escoge el archivo **ARKANO-Assistance-Bot-ArkOS-Installer_Win10_x64.exe**
-* Si tu sistema es Windows 8.1, escoge el archivo **ARKANO-Assistance-Bot-ArkOS-Installer_universal-arch_OnlyPro.exe**
-* Si tu sistema es Windows 7, escoge el archivo **ARKANO-Assistance-Bot-ArkOS-Installer_universal-arch_OnlyUlt-Pro_Enterprise.exe**
+* Si tu sistema es Windows 8.1, escoge el archivo **ARKANO-Assistance-Bot-ArkOS-Installer_Win8.1_universal-arch_OnlyPro.exe**
+* Si tu sistema es Windows 7 (Service Pack 1), escoge el archivo **ARKANO-Assistance-Bot-ArkOS-Installer_Win7_universal-arch_Multi_Edition.exe**
+
+Cada instalador comprueba la versión de Windows y te indica cuál descargar si no es la tuya. También puede añadir ARKANO al **Menú Extendido de ArkanoidOS** (clic derecho en el Escritorio, carpetas, archivos y unidades). En Windows 7 se necesita antes PowerShell 3.0 o superior (ver [Requisitos](#requisitos)).
+
+¿Prefieres una interfaz gráfica? Descarga la [versión GUI](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot-for-ArkanoidOS-GUI).
   
 ## Versiones de Windows compatibles con el bot
 
@@ -23,6 +27,77 @@ Este bot ya vendrá incorporado en futuros releases de ArkanoidOS, pero si plane
 | Windows 10 1909                      | November 2019 Update| 18363.900+              | x64            | Todas                                 |
 | Windows 8.1                          | Windows Blue        | 9600+                   | Todas          | Sólo Pro                              |
 | Windows 7 (Service Pack 1)           | Windows 7           | 7600.16385.090713-1255  | Todas          | Sólo Ultimate/Professional/Enterprise |
+
+## Cómo ejecutarlo ▶️
+
+1. Descarga o clona el repositorio completo (el bot necesita las carpetas `src\modules`, `src\data` y `src\assets`).
+2. Haz doble clic en **`ARKANO.cmd`**. Pedirá privilegios de Administrador y abrirá el bot con la PowerShell de 64 bits, sin depender de la directiva de ejecución del sistema.
+
+También puedes ejecutarlo desde una consola de PowerShell como Administrador:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\ARKANO.ps1
+```
+
+### Requisitos
+* Windows PowerShell **3.0 o superior** con .NET Framework 4.5+ (en Windows 7 SP1 instala [Windows Management Framework 5.1](https://www.microsoft.com/download/details.aspx?id=54616)). También funciona en PowerShell 7.
+* Privilegios de Administrador (salvo en modo simulación).
+* Conexión a Internet para la descarga de programas y algunas herramientas.
+
+### Modo simulación (pruébalo sin riesgo)
+`-DryRun` recorre todos los menús y muestra exactamente qué valores del Registro, comandos e instaladores se usarían, **sin cambiar nada** (no requiere Administrador):
+
+```powershell
+.\ARKANO.ps1 -DryRun
+```
+
+### Uso desatendido (post-instalación de ArkanoidOS, scripts o la versión GUI)
+
+```powershell
+.\ARKANO.ps1 -ListSoftware
+.\ARKANO.ps1 -ListTweaks
+.\ARKANO.ps1 -CreateRestorePoint "Antes de ARKANO" -Install firefox,vlc,7zip -Tweak games-priority,gamedvr-off -TweakMode Recommended
+```
+
+El código de salida es el número de operaciones que fallaron (0 = todo correcto).
+
+## Seguridad: copias de seguridad automáticas 🛡️
+* **Antes de importar cualquier `.reg`, el bot lee el valor actual de cada entrada y genera un archivo de reversión** (valores anteriores, valores nuevos que se borrarán, claves creadas que se eliminarán y claves borradas exportadas con `reg export`). Las copias se guardan en `%ProgramData%\ARKANO\Backups\` y se restauran desde **Optimizar el sistema → R. Revertir un ajuste aplicado**, que además reactiva las tareas programadas y el plan de energía anteriores.
+* Antes del primer ajuste de riesgo medio o alto de cada sesión, el bot ofrece activar la Protección del sistema y crear un punto de restauración.
+* **Selector de entradas**: en cada ajuste puedes aplicar todo el `.reg` original (`T`), elegir entrada por entrada (`P`: marcar/desmarcar, seleccionar o desactivar todo) u omitirlo (`N`). Las entradas delicadas aparecen señaladas con su motivo; nada se elimina de los archivos.
+* Los ajustes de riesgo alto (Windows Defender, Security Health) piden escribir `CONFIRMAR`. Para Defender, el bot comprueba la *Protección contra alteraciones* y, si está activa, te indica cómo desactivarla tú mismo en Seguridad de Windows (si no, Windows ignoraría el ajuste).
+* La herramienta de formateo nunca permite formatear la unidad del sistema y pide escribir otra vez la letra de la unidad; el gestor de procesos se niega a terminar procesos críticos.
+* **Activar Office** usa los scripts oficiales de Office (OSPP.VBS) con tu clave comprada o por volumen: `/unpkey`, `/inpkey`, `/sethst` + `/setprt` (módulo KMS de empresa opcional, desactivado por defecto; su uso corre bajo tu responsabilidad) y `/act`.
+* Todo queda registrado en `%ProgramData%\ARKANO\Logs\`.
+
+## Estructura del proyecto 🗂️
+
+```
+ARKANO.cmd                      Lanzador (elevación + PowerShell de 64 bits)
+ARKANO.ps1                      Punto de entrada: parámetros, carga de módulos, modo desatendido
+src/
+  data/
+    software.json               Catálogo de programas (winget, URLs oficiales, requisitos, detección)
+    tweaks.json                 Catálogo de ajustes de optimización (archivos .reg, riesgos, acciones)
+  modules/
+    Arkano.Core.psm1            Estado, log, consola, detección del sistema, descargas, procesos
+    Arkano.Registry.psm1        Importación de .reg con copia de seguridad y restauración
+    Arkano.Software.psm1        1. Descarga / instalación de programas
+    Arkano.Personalization.psm1 2. Personalización
+    Arkano.Optimization.psm1    3. Optimización
+    Arkano.Toolbox.psm1         4. Caja de Herramientas
+    Arkano.SystemProtection.psm1 5. Protección del sistema / puntos de restauración
+    Arkano.Menu.psm1            Interfaz de consola (menús y conversaciones del bot)
+  assets/
+    reg_files/                  Ajustes del Registro (.reg originales, no se modifican)
+    themes/                     Temas oficiales (.deskthemepack)
+    rainmeter_skins/            Coloca aquí archivos .rmskin para ofrecerlos en el menú
+_legacy_beta/                   Código beta original, conservado como referencia
+```
+
+### Compartido con la versión GUI
+* **La lógica y la interfaz están separadas**: las funciones de acción (`Install-ArkanoSoftware`, `Invoke-ArkanoTweak`, `New-ArkanoRestorePoint`, `Set-ArkanoAccentColor`, etc.) no piden datos por consola; reciben parámetros y devuelven un objeto `{ Success, Message, RebootRequired, Data }`. La GUI puede llamarlas directamente (por ejemplo con un *runspace* de PowerShell desde C#) o invocar `ARKANO.ps1` en modo desatendido.
+* **Los catálogos `software.json` y `tweaks.json` son la única fuente de datos**: la GUI puede leerlos para construir sus listas, y añadir un programa o ajuste nuevo no requiere tocar código.
 
 ## DISCLAIMER ⚠️
 Algunas funcionalidades del bot sólo funcionan en ArkanoidOS (el mismo bot las tiene marcadas de esa manera). Para dichas funcionalidades, puedes abrir un problema nuevo en la pestaña Issues describiendo:
@@ -145,12 +220,9 @@ El menú principal del bot ofrece las siguientes opciones:
    
    Permite activar la Protección del sistema en el disco donde está instalado ArkanoidOS, para permitir la creación de puntos de restauración, y, en caso de surgir       problemas, usar la utilidad Restaurar sistema para deshacer los cambios problemáticos.
 
-## Próximas actualizaciones 🚀
-**¡Próximamente!** Estamos trabajando en una versión del ARKANO Assistance Bot con una GUI guiada y automatizada llamada ARKANO Assistance Bot for ArkanoidOS, v1.0 (Self-Guided GUI Version). Esta nueva versión proporcionará:
-- Una Interfaz Gráfica de Usuario (GUI) alternativa a la versión de sólo código, permitiendo no sólo la interactividad en las opciones, si no una mejor automatización, monitoreo activo de las tareas que realiza el bot y obtención de resultados en tiempo real.
-- Un método alternativo para ejecutar el bot; así el usuario, dependiendo de cómo se sienta más cómodo, podrá usarlo con la versión de sólo código o con la versión GUI.
-- Una apariencia gráfica para presentar al bot, pero sin cambiar su amigabilidad en la interacción con el usuario.
-  
+## Versión con interfaz gráfica 🖥️
+El ARKANO Assistance Bot también tiene una versión GUI para Windows 11, 10, 8.1 y 7, en español e inglés, que usa este mismo motor: [ARKANO Assistance Bot for ArkanoidOS (GUI)](https://github.com/jointhearkanoid/ARKANO-Assistance-Bot-for-ArkanoidOS-GUI). Las dos versiones pueden instalarse a la vez.
+
 ## Licencia
 
 El código del ARKANO Assistance Bot se distribuye bajo la Licencia Apache 2.0. Puedes encontrar más información en el archivo [LICENSE](./LICENSE).

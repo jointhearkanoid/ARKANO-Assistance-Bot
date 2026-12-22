@@ -1,0 +1,2 @@
+Coloca aqui archivos .rmskin de Rainmeter.
+El menu "Personalizacion > Instalar skin de Rainmeter" los mostrara automaticamente.
